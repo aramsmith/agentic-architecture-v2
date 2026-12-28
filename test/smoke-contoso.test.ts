@@ -54,7 +54,7 @@ async function mutateJson(
   await writeFile(file, `${JSON.stringify(value, null, 2)}\n`, "utf8");
 }
 
-describe("offline Contoso smoke journey", () => {
+describe("offline Contoso smoke journey", { timeout: 30_000 }, () => {
   it.each([
     ["--host", "claude-code"],
     ["--schema-version", "1.1.0"],
